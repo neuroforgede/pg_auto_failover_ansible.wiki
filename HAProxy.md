@@ -2,7 +2,7 @@
 
 This repository ships with xinet.d for easy http based detection of primaries and secondaries. While this is fine for secure networks, this is problematic for cases where you have your databases available on public IPs. Following is a good example config for HAProxy that is safe for usage in this case (templated with ansible strings):
 
-## HAProxy config
+## HAProxy config for public facing IPs
 
 ### /etc/haproxy/haproxy.cfg
 
