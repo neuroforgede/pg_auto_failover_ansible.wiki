@@ -54,10 +54,10 @@ For this to work we need two more files:
 ```
 #!/bin/bash
 VALUE=$(
-    PGPASSWORD="{{ postgres_haproxy_check_db_password }}"
-    PGSSLROOTCERT="/data/ansible/certs/{{ postgres_haproxy_check_db_cert_dir }}/rootCA-verification.pem"
-    PGSSLCERT=/data/ansible/certs/{{ postgres_haproxy_check_db_cert_dir }}/server.crt
-    PGSSLKEY=/data/ansible/certs/{{ postgres_haproxy_check_db_cert_dir }}/server.key
+    PGPASSWORD="{{ postgres_haproxy_check_db_password }}" \
+    PGSSLROOTCERT="/data/ansible/certs/{{ postgres_haproxy_check_db_cert_dir }}/rootCA-verification.pem" \
+    PGSSLCERT=/data/ansible/certs/{{ postgres_haproxy_check_db_cert_dir }}/server.crt \
+    PGSSLKEY=/data/ansible/certs/{{ postgres_haproxy_check_db_cert_dir }}/server.key \
     /usr/bin/psql -t -h "$3" -p "$4" -c "select pg_is_in_recovery()" -X -A -U {{ postgres_haproxy_check_db_user }} "dbname={{ postgres_haproxy_check_db_database | default('template1') }} sslmode={{ postgres_haproxy_check_db_sslmode | default('verify-ca') }}"
 )
 
@@ -67,7 +67,7 @@ then
     exit 1
 elif [ "$VALUE" == "f" ]
 then
-    # echo "$0: $3:$4 - standby"
+    # echo "$0: $3:$4 - primary"
     exit 0
 else
     echo "$0: $3:$4 - error"
@@ -80,10 +80,10 @@ fi
 ```
 #!/bin/bash
 VALUE=$(
-    PGPASSWORD="{{ postgres_haproxy_check_db_password }}"
-    PGSSLROOTCERT="/data/ansible/certs/{{ postgres_haproxy_check_db_cert_dir }}/rootCA-verification.pem"
-    PGSSLCERT=/data/ansible/certs/{{ postgres_haproxy_check_db_cert_dir }}/server.crt
-    PGSSLKEY=/data/ansible/certs/{{ postgres_haproxy_check_db_cert_dir }}/server.key
+    PGPASSWORD="{{ postgres_haproxy_check_db_password }}" \
+    PGSSLROOTCERT="/data/ansible/certs/{{ postgres_haproxy_check_db_cert_dir }}/rootCA-verification.pem" \
+    PGSSLCERT=/data/ansible/certs/{{ postgres_haproxy_check_db_cert_dir }}/server.crt \
+    PGSSLKEY=/data/ansible/certs/{{ postgres_haproxy_check_db_cert_dir }}/server.key \
     /usr/bin/psql -t -h "$3" -p "$4" -c "select pg_is_in_recovery()" -X -A -U {{ postgres_haproxy_check_db_user }} "dbname={{ postgres_haproxy_check_db_database | default('template1') }} sslmode={{ postgres_haproxy_check_db_sslmode | default('verify-ca') }}"
 )
 
@@ -93,7 +93,7 @@ then
     exit 0
 elif [ "$VALUE" == "f" ]
 then
-    # echo "$0: $3:$4 - standby"
+    # echo "$0: $3:$4 - primary"
     exit 1
 else
     echo "$0: $3:$4 - error"
